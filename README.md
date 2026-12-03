@@ -2,6 +2,12 @@
 
 *Keep your local AI agents honest.*
 
+> **The Digital Homestead editions are being built at [github.com/The-Digital-Homestead](https://github.com/The-Digital-Homestead).**
+> This repository stays up, free and complete, as the build-it-yourself version. We fully trust you to build your
+> own from it. The Homestead editions exist only to save you time: The Homestead's Care Taker (this governor,
+> free), The Homestead Surveyor (this navigator), The Homestead Almanac (this wiki) and The Raising Plans (this
+> blueprint).
+
 **Governance Blueprint** is a free, local-first, open-source kit for **governing and overseeing AI agents**:
 the method and the scaffolding you need once you stop *chatting* with a model and start letting agents *do
 work* across your files. It has three parts: **the blueprint** (how to set up a workstation where the agent's
