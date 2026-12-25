@@ -31,7 +31,10 @@ def _ctx(args):
     if not cfg_path:
         sys.exit("No config.toml found. Run `navigator init` first "
                  "(or pass --config PATH).")
-    cfg = load_config(cfg_path)
+    try:
+        cfg = load_config(cfg_path)
+    except (OSError, ValueError) as e:
+        sys.exit(f"Settings problem: {e}")
     conn = db.connect(cfg.db_path)
     return cfg, conn
 
@@ -53,6 +56,14 @@ def cmd_index(args):
     print(f"Done: {stats['scanned']} scanned, {stats['updated']} added/updated, "
           f"{stats['unchanged']} unchanged, {stats['removed']} removed.")
     wiki.log_event(cfg.wiki_dir, "index", str(stats))
+    missing = [str(r) for r in cfg.roots if not r.is_dir()]
+    for r in missing:
+        print(f"MISSING root, nothing indexed from it: {r}")
+    ok = int(not missing and stats["scanned"] > 0)
+    print(f"NAVIGATOR_INDEX ok={ok} scanned={stats['scanned']} updated={stats['updated']} "
+          f"unchanged={stats['unchanged']} removed={stats['removed']} missing_roots={len(missing)}")
+    if not ok:
+        sys.exit(1)
 
 
 def cmd_map(args):

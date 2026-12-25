@@ -200,9 +200,20 @@ class NavigatorApp(App):
 
     # ---------- actions (worker threads, own connections) ----------
 
+    def _start(self, work) -> None:
+        """Run one long action in a worker thread. A failure becomes a message on
+        screen; unguarded, it closed the whole dashboard."""
+        def guarded() -> None:
+            try:
+                work()
+            except Exception as e:  # noqa: BLE001 - shown to the user
+                self.call_from_thread(self.notify, f"That did not work: {type(e).__name__}: {e}",
+                                      severity="error", timeout=15)
+        self.run_worker(guarded, thread=True, exclusive=True)
+
     def action_do_index(self) -> None:
         self.notify("Indexing…")
-        self.run_worker(self._work_index, thread=True, exclusive=True)
+        self._start(self._work_index)
 
     def _work_index(self) -> None:
         conn = self._conn()
@@ -216,7 +227,7 @@ class NavigatorApp(App):
 
     def action_do_map(self) -> None:
         self.notify("Mapping dependencies…")
-        self.run_worker(self._work_map, thread=True, exclusive=True)
+        self._start(self._work_map)
 
     def _work_map(self) -> None:
         conn = self._conn()
@@ -230,7 +241,7 @@ class NavigatorApp(App):
 
     def action_do_analyze(self) -> None:
         self.notify("Running all analyzers…")
-        self.run_worker(self._work_analyze, thread=True, exclusive=True)
+        self._start(self._work_analyze)
 
     def _work_analyze(self) -> None:
         conn = self._conn()
@@ -248,7 +259,7 @@ class NavigatorApp(App):
             self.notify("Select a scope on the left first.", severity="warning")
             return
         self.notify(f"Summarizing {self.selected_scope}…")
-        self.run_worker(self._work_sense, thread=True, exclusive=True)
+        self._start(self._work_sense)
 
     def _work_sense(self) -> None:
         conn = self._conn()
@@ -265,7 +276,7 @@ class NavigatorApp(App):
 
     def action_do_recommend(self) -> None:
         self.notify("Generating recommendations…")
-        self.run_worker(self._work_recommend, thread=True, exclusive=True)
+        self._start(self._work_recommend)
 
     def _work_recommend(self) -> None:
         conn = self._conn()

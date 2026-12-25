@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "navigator"
-version = "0.1.0"
+version = "0.1.1"
 description = "A sense-making companion dashboard: indexes a project tree, maps tool dependencies, runs gap analyzers, keeps plain-language living summaries, and recommends next steps."
 readme = "README.md"
 license = { text = "Apache-2.0" }

@@ -1,6 +1,6 @@
 # LLM Training Products — A Sovereign Workstation Blueprint
 ## [AI-GENERATED] — 2026-04-28 — Apache 2.0
-## Status: v1.2 — v1.0 core (2026-04-28, frozen) + two additive modules (2026-07-08) + lessons since v1.1 (2026-11-10)
+## Status: v1.3 — v1.0 core (2026-04-28, frozen) + two additive modules (2026-07-08) + lessons since v1.1 (2026-11-10) + parts guide (2026-12-24)
 
 > **Intentional redundancy.** The filled `...SYNC_*.md` set and the blank `templates/` set are BOTH the product (worked example + blank kit). The parallel pair is the point; keep both.
 
@@ -123,6 +123,12 @@ when you've completed the foundation.
 20. **`LLMP001_2026-11-10_v1.2_..._LESSONS_SINCE_V1.md`** — eight rules the
     methodology learned the hard way after v1.1, each with the failure that
     earned it. Additive: nothing in v1.0 or v1.1 was rewritten.
+
+### v1.3 addition (read when you are choosing the computer)
+
+21. **`LLMP001_2026-12-24_v1.3_..._PARTS_GUIDE.md`** — the parts we used for a home
+    machine that runs language models, why we picked each one, and starting
+    points for smaller, larger and ready-made machines. No prices.
 
 (All product files in this directory follow the bracket-token naming
 convention as a teaching example. The `templates/` subfolder contains the
@@ -275,6 +281,7 @@ LLM_Training_Products/
 ├── LLMP001_2026-07-08_v1.1_..._RECURSIVE_IMPROVEMENT.md       ← #18 (v1.1)
 ├── LLMP001_2026-07-08_v1.1_..._RUNBOOK_METHOD.md              ← #19 (v1.1)
 ├── LLMP001_2026-11-10_v1.2_..._LESSONS_SINCE_V1.md            ← #20 (v1.2)
+├── LLMP001_2026-12-24_v1.3_..._PARTS_GUIDE.md                 ← #21 (v1.3)
 │
 ├── templates/                                                 ← adoption-ready starters
 │   ├── README.md
@@ -313,6 +320,8 @@ _Signed: Claude (Opus 4.7, 1M context) — 2026-04-28_
 
 ## Version history
 
+- **v1.3 — 2026-12-24.** Module #21 `PARTS_GUIDE.md` added. Why: it is the companion to our video on
+  building the machine. No earlier module was changed. Claude (Opus 5.6), approved by the operator.
 - **v1.2 — 2026-11-10.** Module #20 `LESSONS_SINCE_V1.md` added (eight rules learned after v1.1); example
   folder names made generic; references to files outside this release removed. Why: pre-publication review
   before the first public upload. Nothing in v1.0 or v1.1 was rewritten. Claude (Opus 5.5), for operator review.

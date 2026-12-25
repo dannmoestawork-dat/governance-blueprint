@@ -68,7 +68,7 @@ fix isn't more instruction — **it's structure that enforces and verifies.**
 
 | Part | Role | Status |
 |------|------|--------|
-| **[Blueprint](./blueprint/)** | *Set up.* The method: an auto-loaded directive, governance tiers, a folder and naming pattern, persistent memory, runbooks, and the known limits, as 20 documents plus blank templates and a worked example. Start with [blueprint/README.md](./blueprint/README.md). | v1.2, documents only |
+| **[Blueprint](./blueprint/)** | *Set up.* The method: an auto-loaded directive, governance tiers, a folder and naming pattern, persistent memory, runbooks, and the known limits, as 21 documents plus blank templates and a worked example. Start with [blueprint/README.md](./blueprint/README.md). | v1.2, documents only |
 | **[Navigator](./navigator/)** | *Observe.* Indexes a tree, maps dependencies, runs gap analyzers, keeps human-confirmed summaries, and reports on what the agents (and the codebase) are actually doing. | Working app, 73 tests passing |
 | **[In-State Governor](./in-state-governor/)** | *Audit.* Repeatedly checks the tree against governance rules, records every deviation (drift), and reports it. The compliance auditor that sits **above** Navigator. | Reference checker (6 deterministic rules), 36 tests passing |
 

@@ -117,6 +117,21 @@ def remove_files(conn, paths: list[str]) -> None:
 
 
 def search(conn, query: str, limit: int = 25) -> list[sqlite3.Row]:
+    """Full-text search. FTS5 syntax works (AND, OR, NEAR, "a phrase", pre*).
+
+    Everyday text such as `a-b`, `size:x` or a stray quote is not valid FTS5
+    syntax; it is then searched as plain words, all of which must be present.
+    """
+    if not query.strip():
+        return []
+    try:
+        return _match(conn, query, limit)
+    except sqlite3.OperationalError:
+        words = " ".join('"' + w.replace('"', '""') + '"' for w in query.split())
+        return _match(conn, words, limit)
+
+
+def _match(conn, query: str, limit: int) -> list[sqlite3.Row]:
     return conn.execute(
         """SELECT f.path, f.ext, f.size,
                   snippet(files_fts, 1, '[', ']', ' … ', 12) AS snip

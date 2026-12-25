@@ -127,6 +127,19 @@ python tests/prove_outputs.py  # manager layer     (17 checks)
 python tests/prove_tui.py      # dashboard smoke test
 ```
 
+## Changes
+
+**0.1.1 (2026-12-24)**, six repairs:
+
+- A failed action in the dashboard now shows a message. Before, it closed the dashboard.
+- `navigator index` names a folder it cannot find, ends with one summary line, and returns an error code when nothing was indexed.
+- A setting of the wrong kind is refused by name. Before, `roots = "src"` was read as three one-letter folders.
+- A settings file that cannot be read gives a plain message.
+- Searching for everyday text such as `a-b` or `C:/x` no longer fails.
+- A file with no extension is no longer taken for a script when looking for missing documents.
+
+**0.1.0 (2026-11-10)**, first release.
+
 ## License
 
 Apache-2.0. See the `LICENSE` file at the repository root.

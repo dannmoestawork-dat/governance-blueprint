@@ -20,7 +20,7 @@ class MissingDocs(Analyzer):
             path = r["path"]
             d, _, name = path.rpartition("/")
             files_by_dir.setdefault(d, set()).add(name)
-            if "." + name.rsplit(".", 1)[-1] in SCRIPT_EXTS:
+            if "." in name and "." + name.rsplit(".", 1)[-1] in SCRIPT_EXTS:
                 dirs_with_scripts.add(d)
         findings = []
         for d in sorted(dirs_with_scripts):

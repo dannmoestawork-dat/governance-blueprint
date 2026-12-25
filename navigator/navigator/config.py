@@ -61,10 +61,47 @@ def find_config(explicit: str | None = None) -> Path | None:
     return None
 
 
+def _is_kind(value, kind: str) -> bool:
+    if kind == "a list of text values":
+        return isinstance(value, list) and all(isinstance(v, str) for v in value)
+    if kind == "a whole number":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if kind == "a number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return isinstance(value, str)
+
+
+KINDS = {
+    "index": {"roots": "a list of text values", "exclude_dirs": "a list of text values",
+              "exclude_globs": "a list of text values", "text_exts": "a list of text values",
+              "max_text_bytes": "a whole number"},
+    "data": {"dir": "text"},
+    "llm": {"backend": "text", "url": "text", "model": "text", "timeout_seconds": "a number"},
+    "analyzers": {"required_docs": "a list of text values", "drift_days": "a number"},
+    "web": {"searx_url": "text", "cache_dir": "text"},
+}
+
+
+def _check_kinds(path: Path, raw: dict) -> None:
+    """Refuse a setting of the wrong kind. Unchecked, roots = "src" was read as
+    three one-letter folders, and nothing said so."""
+    for section, keys in KINDS.items():
+        table = raw.get(section, {})
+        if not isinstance(table, dict):
+            raise ValueError(f"{path}: [{section}] must be a section, not a single value")
+        for key, kind in keys.items():
+            if key in table and not _is_kind(table[key], kind):
+                raise ValueError(f"{path}: [{section}].{key} must be {kind}, not {table[key]!r}")
+
+
 def load_config(path: Path) -> Config:
     base = path.resolve().parent
     with open(path, "rb") as f:
-        raw = tomllib.load(f)
+        try:
+            raw = tomllib.load(f)
+        except ValueError as e:  # bad TOML, or not UTF-8
+            raise ValueError(f"{path}: cannot be read as TOML: {e}") from e
+    _check_kinds(path, raw)
 
     idx = raw.get("index", {})
     data = raw.get("data", {})
